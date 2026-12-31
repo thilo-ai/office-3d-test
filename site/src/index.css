@@ -1,0 +1,157 @@
+/* The colours are from the model: daylight on white walls, the trees outside, the oak, the grey of the bar table. */
+:root {
+  --day: #f3f7f6;
+  --white: #ffffff;
+  --ink: #15261f;
+  --soft: #52655d;
+  --leaf: #1f5a43;
+  --glass: #d5e5e2;
+  --oak: #cda376;
+  --wrap: min(1240px, 100vw - 2 * var(--side));
+  --side: clamp(16px, 4vw, 48px);
+  --gap: clamp(72px, 11vw, 148px);
+
+  color: var(--ink);
+  background: var(--day);
+  font: 400 1.0625rem / 1.5 'Familjen Grotesk Variable', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+body { overflow-x: clip; }
+ul { list-style: none; }
+img, video { display: block; width: 100%; height: auto; }
+a { color: var(--leaf); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.full { fill: currentColor; }
+
+h1, h2 { font-weight: 500; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); }
+h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.lead { max-width: 56ch; margin: 0.9rem 0 2.2rem; color: var(--soft); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+
+.wrap { width: var(--wrap); margin-inline: auto; }
+main > section { margin-top: var(--gap); }
+
+/* ---- the model ---- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template: 'text' auto 'model' minmax(0, 1fr) 'rooms' auto / 100%;
+  height: max(100svh, 680px);
+  background: linear-gradient(var(--white), var(--day) 85%);
+}
+.hero-text {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  grid-area: text;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 3rem;
+  width: var(--wrap);
+  margin-inline: auto;
+  padding-top: clamp(24px, 4.5vh, 56px);
+}
+.hero-text p { max-width: 38ch; color: var(--soft); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+
+.model { grid-area: model; position: relative; min-height: 0; pointer-events: none; }
+.model button { pointer-events: auto; }
+.model-stage { position: absolute; inset: 0; opacity: 0; cursor: grab; transition: opacity 0.7s; }
+.model-stage.is-ready { opacity: 1; }
+.model-stage:active { cursor: grabbing; }
+.model-stage:focus-visible { outline-offset: -6px; }
+.model-stage canvas { display: block; width: 100%; height: 100%; }
+.model-instead { width: 100%; height: 100%; object-fit: contain; }
+.model-note { position: absolute; inset: auto 0 45%; display: grid; justify-items: center; gap: 0.7rem; color: var(--soft); text-align: center; }
+.model-instead + .model-note { inset: auto 0 0.5rem; }
+.model-bar { width: 180px; height: 3px; overflow: hidden; background: var(--glass); border-radius: 2px; }
+.model-bar span { display: block; height: 100%; background: var(--leaf); transform-origin: left; transition: transform 0.2s; }
+.model-buttons { position: absolute; right: var(--side); bottom: 8px; display: grid; gap: 8px; }
+.model-buttons button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--leaf); background: var(--white); border: 1px solid var(--glass); border-radius: 50%; }
+.model-buttons button:hover { border-color: var(--leaf); }
+.model-buttons svg { width: 18px; }
+
+.rooms { grid-area: rooms; position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; width: var(--wrap); margin-inline: auto; padding-block: 12px clamp(16px, 3vh, 32px); }
+.rooms ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.rooms li button { min-height: 44px; padding: 0 1rem; background: none; border: 1px solid transparent; border-radius: 6px; }
+.rooms li button:hover { border-color: var(--glass); background: var(--white); }
+.rooms li button[aria-pressed='true'] { color: var(--white); background: var(--leaf); }
+
+.plan { flex: none; width: clamp(220px, 24vw, 330px); stroke: none; }
+.plan-floor { fill: var(--white); }
+.plan-room { fill: var(--white); cursor: pointer; transition: fill 0.25s; }
+.plan-room:hover { fill: var(--glass); }
+.plan-room.is-shown { fill: var(--oak); }
+.plan-wall { fill: var(--ink); pointer-events: none; }
+.plan-window { fill: #8fb5b0; pointer-events: none; }
+
+/* ---- the walk ---- */
+.walk { position: relative; width: min(100%, 1720px, 86svh * 16 / 9); margin-inline: auto; }
+.walk video { background: var(--glass); cursor: pointer; }
+.walk-button { position: absolute; left: var(--side); bottom: clamp(12px, 2vw, 28px); display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1.1rem 0 0.9rem; background: var(--white); border: 0; border-radius: 22px; }
+.walk-button svg { width: 18px; }
+
+/* ---- the pictures ---- */
+.picture { display: block; width: 100%; padding: 0; overflow: hidden; background: var(--glass); border: 0; cursor: zoom-in; }
+.room { display: grid; grid-template-columns: minmax(200px, 0.72fr) repeat(2, minmax(0, 1.5fr)); gap: 14px; margin-top: 14px; }
+.room-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; padding: 0.2rem 1.2rem 0.4rem 0; }
+.room-text p { color: var(--soft); }
+.room-text .room-size { color: var(--ink); }
+.link { min-height: 44px; margin-top: auto; padding: 0; color: var(--leaf); text-align: left; text-decoration: underline 1px; text-underline-offset: 0.18em; background: none; border: 0; }
+.link:hover { text-decoration-thickness: 2px; }
+
+.lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: clamp(12px, 3vw, 40px); background: var(--day); border: 0; }
+.lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 12px; }
+.lightbox figure { display: grid; align-content: center; gap: 10px; width: min(100%, (100dvh - 190px) * 16 / 9); min-height: 0; }
+.lightbox figcaption { color: var(--soft); }
+.lightbox-buttons { display: flex; gap: 8px; }
+.lightbox-buttons button { min-height: 44px; padding: 0 1.1rem; background: var(--white); border: 1px solid var(--glass); border-radius: 6px; }
+.lightbox-buttons button:hover { border-color: var(--leaf); }
+
+/* ---- carpet or oak ---- */
+.compare { position: relative; overflow: hidden; background: var(--glass); }
+.compare-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: var(--white); pointer-events: none; }
+.compare-line svg { position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; padding: 13px; margin: -24px; color: var(--leaf); background: var(--white); border-radius: 50%; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.compare-name { position: absolute; bottom: 14px; left: 14px; padding: 0.3rem 0.75rem; background: var(--white); border-radius: 6px; pointer-events: none; }
+.compare-name.is-right { right: 14px; left: auto; }
+
+/* ---- the plan on paper ---- */
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: center; gap: 2rem clamp(2rem, 5vw, 5rem); }
+.download { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.4rem; color: var(--white); text-decoration: none; background: var(--leaf); border-radius: 6px; }
+.download:hover { background: var(--ink); }
+.sheet-page { background: var(--white); border: 1px solid var(--glass); }
+
+footer { margin-top: var(--gap) !important; padding-block: 28px 44px; color: var(--soft); border-top: 1px solid var(--glass); }
+footer p + p { margin-top: 0.4rem; }
+
+@media (max-width: 1000px) {
+  .rooms { align-items: flex-end; }
+  .room { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .room-text { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .hero { height: auto; grid-template-rows: auto 62svh auto; }
+  .hero-text { grid-template-columns: 1fr; padding-top: 28px; }
+  .rooms { flex-direction: column; align-items: stretch; gap: 14px; }
+  .plan { width: 100%; }
+  .rooms ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .rooms li button { width: 100%; padding: 0 0.8rem; text-align: left; background: var(--white); border-color: var(--glass); }
+  .room { grid-template-columns: 1fr; gap: 10px; }
+  .sheet { grid-template-columns: 1fr; }
+  .download { justify-content: center; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
